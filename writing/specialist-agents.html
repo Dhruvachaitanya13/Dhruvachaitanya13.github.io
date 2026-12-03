@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One coordinator, seven specialists — Writing · Dhruva Chaitanya G</title>
+  <meta name="description" content="Why Nexora routes financial questions to specialist GPT-4o agents instead of one prompt that does everything." />
+  <meta name="theme-color" content="#faf7f2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,200..400&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="module" crossorigin src="/assets/reveal-8Dl1JNn-.js"></script>
+  <script type="module" crossorigin src="/assets/page-4_S8YaA7.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/page-B4QcAQw2.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="phdr">
+    <a href="/" class="phdr-logo" aria-label="Dhruva Chaitanya, home"><span class="serif">Dhruva</span><span class="grot">CHAITANYA</span></a>
+    <nav class="phdr-nav" aria-label="Site">
+      <a href="/writing/">← ALL POSTS</a>
+      <a href="/#work" class="hide-sm">WORK</a>
+      <a href="/#contact" class="hide-sm">CONTACT</a>
+      <a href="https://dhruvachaitanya.tiiny.site" class="btn-acc" target="_blank" rel="noopener">RÉSUMÉ</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="post-hero topo-light">
+      <div class="wrap">
+        <p class="label">LLMs · Nexora · December 2026</p>
+        <h1 class="reveal" data-reveal="dark">One coordinator, <span class="serif">seven specialists</span></h1>
+        <p class="lede">Nexora's advisor answers questions about taxes, cash flow, invoices and spending. Instead of one prompt that tries to know everything, a coordinator hands each question to the agent whose job it is.</p>
+      </div>
+    </header>
+
+    <article class="wrap prose">
+      <p><a href="/nexora.html">Nexora</a> is a financial platform for freelancers and small businesses in Chicago: live bank sync through Plaid, an ML cash-flow forecaster, automated quarterly tax estimates, and an AI advisor built on GPT-4o. This post is about the advisor's shape.</p>
+
+      <h2>The problem with one big prompt</h2>
+      <p>A freelancer's questions cross domains constantly. "Can I afford a new laptop this month?" is a cash-flow question, a deduction question and a tax-timing question at once. One prompt asked to cover all of it has to carry every domain's rules at the same time, and the answer tends to be generic.</p>
+
+      <h2>The shape</h2>
+      <p>A coordinator reads each question and routes it to one or more specialists:</p>
+      <ul>
+        <li><b>CFO</b>: the overall picture and trade-offs.</li>
+        <li><b>Tax Advisor</b>: quarterly estimates and deductions.</li>
+        <li><b>Cash Flow</b>: what's coming in and going out, built on the forecaster.</li>
+        <li><b>Expense Categorizer</b>: what a transaction is and which Schedule C line it maps to.</li>
+        <li><b>Invoice</b>: money owed to the user.</li>
+        <li><b>Anomaly</b>: spending that doesn't fit the pattern.</li>
+        <li><b>Compliance</b>: checks before advice goes out.</li>
+      </ul>
+      <blockquote>Advice is grounded in the right domain instead of one generic prompt.</blockquote>
+
+      <h2>Why it fits this data</h2>
+      <p>Each specialist sits next to a piece of the system that already does real work. The Expense Categorizer can lean on the ML categorizer that maps raw transaction descriptions to Schedule C lines. The Cash Flow agent can lean on the time-series forecaster and its confidence intervals. The Anomaly agent can lean on the statistical detector that flags unusual amounts, frequencies and merchant categories. The language model explains and combines; the numbers come from the components built for them.</p>
+
+      <h2>The parts that aren't AI</h2>
+      <p>This is people's bank data, so the boring parts mattered as much as the agents: JWT plus TOTP two-factor auth from day one, a FastAPI backend split into Auth, Financial and AI/ML layers, PostgreSQL and Redis underneath, MLflow tracking the training pipelines, and one command, <code>make up</code>, that brings the whole stack up in Docker.</p>
+
+      <h2>What I'd watch next</h2>
+      <ul>
+        <li>How often the coordinator picks the wrong specialist, measured on real questions.</li>
+        <li>Whether answers that span two specialists read as one answer or two stapled together.</li>
+      </ul>
+
+      <p class="note">Code: <a href="https://github.com/Dhruvachaitanya13/Nexora" target="_blank" rel="noopener">Nexora on GitHub</a>. Case study: <a href="/nexora.html">Nexora</a>.</p>
+    </article>
+  </main>
+
+  <footer class="pfoot"><div class="wrap">
+    <b>Let's build something <span class="serif">that ships.</span></b>
+    <nav aria-label="Elsewhere"><a href="mailto:dgopal1@depaul.edu">EMAIL</a><a href="https://www.linkedin.com/in/dhruva-chaitanya/" target="_blank" rel="noopener">LINKEDIN</a><a href="https://github.com/Dhruvachaitanya13" target="_blank" rel="noopener">GITHUB</a><a href="/#contact">CONTACT</a></nav>
+    <small>© 2026 Dhruva Chaitanya G · Chicago, IL</small>
+  </div></footer>
+
+</body>
+</html>

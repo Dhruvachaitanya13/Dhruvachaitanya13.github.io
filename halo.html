@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALO — Case study · Dhruva Chaitanya G</title>
+  <meta name="description" content="HALO: a crew health monitoring prototype for the 2026 NASA Space Apps Challenge. Camera health check, docking-game cognitive tests, a crew agent and an ISS radiation-peak forecast on NASA data." />
+  <meta name="theme-color" content="#16130f" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,200..400&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="module" crossorigin src="/assets/reveal-8Dl1JNn-.js"></script>
+  <script type="module" crossorigin src="/assets/page-4_S8YaA7.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/page-B4QcAQw2.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="phdr">
+    <a href="/" class="phdr-logo" aria-label="Dhruva Chaitanya, home"><span class="serif">Dhruva</span><span class="grot">CHAITANYA</span></a>
+    <nav class="phdr-nav" aria-label="Site">
+      <a href="/#work">← ALL WORK</a>
+      <a href="/writing/" class="hide-sm">WRITING</a>
+      <a href="/#contact" class="hide-sm">CONTACT</a>
+      <a href="https://dhruvachaitanya.tiiny.site" class="btn-acc" target="_blank" rel="noopener">RÉSUMÉ</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="cs-hero topo-dark">
+      <div class="wrap">
+        <p class="label">Case study · 04 · NASA Space Apps Challenge 2026</p>
+        <h1 class="cs-title reveal"><span class="grot">HALO</span><span class="serif">Know who is ready, before the shift starts</span></h1>
+        <p class="cs-lede">A crew health monitoring prototype for the challenge "Create Health Monitoring Software for Astronauts on Space Missions". A daily check runs on a phone camera, a docking game tests reaction, an agent compares each crew member with their own baseline, and a model forecasts radiation peaks on the ISS from NASA data.</p>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>Supabase (Postgres)</span><span>scikit-learn</span><span>Twilio</span><span>Railway</span><span>JavaScript</span></div>
+        <div class="cs-actions">
+          <a class="btn-acc" href="https://dhruvachaitanya13.github.io/Halo/" target="_blank" rel="noopener">TRY IT LIVE <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+          <a class="btn-acc btn-line" href="https://github.com/Dhruvachaitanya13/Halo" target="_blank" rel="noopener">VIEW ON GITHUB <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <dl class="cs-facts">
+        <div><dt class="label">My role</dt><dd>Backend &amp; AI</dd></div>
+        <div><dt class="label">Team</dt><dd>Helixonauts · six people</dd></div>
+        <div><dt class="label">Event</dt><dd>NASA Space Apps Challenge 2026</dd></div>
+        <div><dt class="label">Status</dt><dd>Live prototype · not a medical device</dd></div>
+      </dl>
+
+      <div class="cs-gallery is-phones" data-rise>
+        <figure><img src="/img/halo-home.jpg" alt="HALO landing page with a sample readiness score" /><figcaption>Health check</figcaption></figure>
+        <figure><img src="/img/halo-scan.jpg" alt="HALO docking-mission reaction test" /><figcaption>Docking mission</figcaption></figure>
+        <figure><img src="/img/halo-assistant.jpg" alt="Talk to HALO assistant" /><figcaption>Talk to HALO</figcaption></figure>
+      </div>
+
+      <section class="cs-sec">
+        <span class="cs-num">01</span>
+        <div>
+          <h2 class="reveal" data-reveal="dark">The problem</h2>
+          <p>On a long mission, a crew's health has to be checked every day with whatever is already on board. HALO asks: can a phone camera and a two-minute game tell a crew lead who is ready for the shift, and flag the person who isn't, without wearables or extra hardware?</p>
+          <ul class="minis" data-rise>
+            <li><b>1–5 min</b><span>For a full check, on any phone with a camera.</span></li>
+            <li><b>9 signals</b><span>Watched, from heart rate to space weather.</span></li>
+            <li><b>5 checklists</b><span>Emergency checklists, read aloud one step at a time.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-num">02</span>
+        <div>
+          <h2 class="reveal" data-reveal="dark">The health check</h2>
+          <p>Open the QR page on a laptop, scan the code with a phone, and the check runs in the phone's browser: camera-based heart rate, breathing, blinking and mood, then a docking-mission game whose reaction times, taps and steering are the thinking tests. The video never leaves the phone. Each result is saved to Supabase and sent to the HALO agent.</p>
+          <div class="chips"><span>Plain HTML + JavaScript</span><span>Runs on GitHub Pages</span><span>Camera over HTTPS</span><span>Demo mode without a camera</span></div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-num">03</span>
+        <div>
+          <h2 class="reveal" data-reveal="dark">The agent and the assistant</h2>
+          <p>The HALO agent is a FastAPI service on Railway. It scores each crew member against their own baseline rather than a population average, runs the crew SOS checklists, writes a daily report and sends nudges. On top of it, one assistant answers by website chat, browser voice, text message or phone call through Twilio, and only answers from crew data and the project database.</p>
+          <div class="chips"><span>FastAPI</span><span>Personal baselines</span><span>SOS escalation</span><span>Daily report</span><span>Twilio voice + SMS</span></div>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-num">04</span>
+        <div>
+          <h2 class="reveal" data-reveal="dark">Forecasting radiation peaks</h2>
+          <p>At the end of every five-minute bin, will the ISS dose rate go above the peak line in the next 30 minutes? The model is gradient-boosted trees on NASA RadLab data (DOSTEL-1 in the Columbus module, 1–30 May 2024), with 18 inputs: the current and recent dose rate and where the station is in its orbit. Its settings were fixed in advance, not tuned on the test days.</p>
+          <table class="cs-table">
+            <thead><tr><th></th><th>Walk-forward, 8–24 May</th><th>Held-out, 25–30 May</th></tr></thead>
+            <tbody>
+              <tr><td>Precision</td><td>0.79</td><td>0.82</td></tr>
+              <tr><td>Recall</td><td>0.80</td><td>0.93</td></tr>
+              <tr><td>ROC AUC</td><td>0.92</td><td>0.99</td></tr>
+              <tr><td>Naive rule (precision / recall)</td><td>0.64 / 0.22</td><td>0.65 / 0.23</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:18px">It learns the orbit-driven peaks (mostly passes through the South Atlantic Anomaly) and does not predict storm-driven radiation. I wrote about that in <a href="/writing/forecasting-iss-radiation.html" style="color:var(--acc-deep);text-decoration:underline">Forecasting radiation peaks on the ISS</a>.</p>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-num">05</span>
+        <div>
+          <h2 class="reveal" data-reveal="dark">How it connects</h2>
+          <p>The phone runs the check, saves the result to Supabase and sends it to the agent. The agent scores it and runs the SOS flow. NASA tables (ISS radiation, space-weather events, Inspiration4 labs) sit in Supabase for the dashboard, and the assistant talks to the agent over HTTP.</p>
+        </div>
+      </section>
+
+      <section class="cs-sec">
+        <span class="cs-num">06</span>
+        <div>
+          <h2 class="reveal" data-reveal="dark">Honest limitations</h2>
+          <p>HALO is a prototype; its results are not medical advice. Camera heart rate still has to be confirmed on real phones against a pulse oximeter or smartwatch. The SOS checklists are sourced but not medically reviewed. The radiation model was trained on one month from one instrument, and its forecasts are a replay of history, not a live feed.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="cs-proud">
+      <div class="wrap">
+        <h2 class="reveal"><span class="grot">WHAT MADE</span> <span class="serif">it work</span></h2>
+        <ul class="proud" data-rise>
+          <li><b>No wearables</b><span>Nothing to install: a phone camera and a browser are the whole kit.</span></li>
+          <li><b>Each person is their own baseline</b><span>The agent flags change for that crew member, not distance from an average.</span></li>
+          <li><b>Fixed before tested</b><span>The forecast's settings and cut-off were chosen before it saw the held-out days.</span></li>
+          <li><b>Says what it can't do</b><span>The forecast is labelled as orbit-driven peaks, not a space-weather warning.</span></li>
+        </ul>
+        <ul class="stats" data-rise>
+          <li><b>0.93</b><span>Recall on held-out days</span></li>
+          <li><b>6,533</b><span>Radiation forecasts scored</span></li>
+          <li><b>350</b><span>Tests on the crew agent</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <a class="cs-next" href="/nexora.html">
+      <div class="wrap">
+        <span class="label">Back to the first case study →</span>
+        <b>Nexora</b>
+        <span class="serif">Financial intelligence for the independent workforce.</span>
+      </div>
+    </a>
+  </main>
+
+  <footer class="pfoot"><div class="wrap">
+    <b>Let's build something <span class="serif">that ships.</span></b>
+    <nav aria-label="Elsewhere"><a href="mailto:dgopal1@depaul.edu">EMAIL</a><a href="https://www.linkedin.com/in/dhruva-chaitanya/" target="_blank" rel="noopener">LINKEDIN</a><a href="https://github.com/Dhruvachaitanya13" target="_blank" rel="noopener">GITHUB</a><a href="/#contact">CONTACT</a></nav>
+    <small>© 2026 Dhruva Chaitanya G · Chicago, IL · HALO team: Dhruva Chaitanya, Kavya Krishnamurthy, Anusha Prasad, Shreyas Kalyanpad, Prathiksha Harish, Chris.</small>
+  </div></footer>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leak-safe labels — Writing · Dhruva Chaitanya G</title>
+  <meta name="description" content="Predicting clinical trial completion: why the hardest decision was which trials the model may never see." />
+  <meta name="theme-color" content="#faf7f2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,200..400&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="module" crossorigin src="/assets/reveal-8Dl1JNn-.js"></script>
+  <script type="module" crossorigin src="/assets/page-4_S8YaA7.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/page-B4QcAQw2.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="phdr">
+    <a href="/" class="phdr-logo" aria-label="Dhruva Chaitanya, home"><span class="serif">Dhruva</span><span class="grot">CHAITANYA</span></a>
+    <nav class="phdr-nav" aria-label="Site">
+      <a href="/writing/">← ALL POSTS</a>
+      <a href="/#work" class="hide-sm">WORK</a>
+      <a href="/#contact" class="hide-sm">CONTACT</a>
+      <a href="https://dhruvachaitanya.tiiny.site" class="btn-acc" target="_blank" rel="noopener">RÉSUMÉ</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="post-hero topo-light">
+      <div class="wrap">
+        <p class="label">ML · Clinical trials · December 2026</p>
+        <h1 class="reveal" data-reveal="dark">Leak-safe <span class="serif">labels</span></h1>
+        <p class="lede">When I set out to predict whether a clinical trial would complete, the model was the easy part. The hard part was deciding which trials it must never see.</p>
+      </div>
+    </header>
+
+    <article class="wrap prose">
+      <p>The <a href="/clinical-trials.html">Clinical Trial Predictor</a> answers one question: given what's in the registry before a trial starts (sponsor, phase, enrollment, design), will it complete, or will it be terminated, withdrawn or suspended? The data comes from AACT, a cleaned relational mirror of ClinicalTrials.gov that's refreshed daily.</p>
+
+      <h2>The tempting dataset</h2>
+      <p>AACT has a status for every trial, and it's tempting to take all of them. But a large share of the registry is still in progress. If those trials go into training, they need a label, and any label you give them is a guess about the future: they haven't completed and they haven't been terminated.</p>
+      <p>Worse, an in-progress trial can look different from a finished one in ways that have nothing to do with its fate; its duration, for one, is still growing. A model can learn "this looks unfinished" and score well on a random split without learning anything about why trials fail.</p>
+
+      <blockquote>The label should only exist for trials whose outcome is already known.</blockquote>
+
+      <h2>What I kept</h2>
+      <ul>
+        <li><b>Interventional trials only</b>, with a defined phase.</li>
+        <li><b>Resolved status only</b>: completed is the positive class; terminated, withdrawn and suspended are the negative class.</li>
+        <li><b>In-progress trials excluded</b> from training and evaluation, so the model can't peek at the future it's meant to predict.</li>
+      </ul>
+
+      <h2>The borderline feature</h2>
+      <p>Duration is useful and dangerous at the same time. A trial that was stopped early is, almost by definition, shorter than planned. Used carelessly, duration becomes a proxy for the label. I kept it in the feature set but treated it deliberately rather than letting it quietly carry the model, and used SHAP to check which features were actually driving each prediction.</p>
+
+      <h2>What the honest number looks like</h2>
+      <p>A logistic-regression baseline sets the floor, and the main model is XGBoost on engineered features: phase, enrollment, number of arms, sponsor class, allocation, masking, primary purpose, condition and intervention counts, start year and duration. The AUC lands in the 0.7x range.</p>
+      <p>That's not a headline number, and I think it's the right one. Registry data is self-reported and inconsistent, and "completed" isn't the same as clinical success. A much higher score on this problem would make me look for a leak before celebrating.</p>
+
+      <h2>What's next</h2>
+      <ul>
+        <li><b>Temporal validation</b>: train on older trials, test on newer ones, instead of a random stratified split.</li>
+        <li><b>Per-therapeutic-area models</b>, since one model across every area may blur reasons that differ between them.</li>
+        <li><b>Outcome-measure text</b>, which the semantic search already embeds but the classifier doesn't use yet.</li>
+      </ul>
+
+      <p class="note">Code: <a href="https://github.com/Dhruvachaitanya13/clinical-trials-predictor" target="_blank" rel="noopener">clinical-trials-predictor on GitHub</a>. Case study: <a href="/clinical-trials.html">Clinical Trial Predictor</a>.</p>
+    </article>
+  </main>
+
+  <footer class="pfoot"><div class="wrap">
+    <b>Let's build something <span class="serif">that ships.</span></b>
+    <nav aria-label="Elsewhere"><a href="mailto:dgopal1@depaul.edu">EMAIL</a><a href="https://www.linkedin.com/in/dhruva-chaitanya/" target="_blank" rel="noopener">LINKEDIN</a><a href="https://github.com/Dhruvachaitanya13" target="_blank" rel="noopener">GITHUB</a><a href="/#contact">CONTACT</a></nav>
+    <small>© 2026 Dhruva Chaitanya G · Chicago, IL</small>
+  </div></footer>
+
+</body>
+</html>

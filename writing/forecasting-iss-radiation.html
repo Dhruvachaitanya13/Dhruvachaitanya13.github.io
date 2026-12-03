@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forecasting radiation peaks on the ISS — Writing · Dhruva Chaitanya G</title>
+  <meta name="description" content="A month of ISS dose-rate data, a model fixed in advance, and an honest look at what it cannot predict. From HALO, NASA Space Apps 2026." />
+  <meta name="theme-color" content="#faf7f2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,200..400&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="module" crossorigin src="/assets/reveal-8Dl1JNn-.js"></script>
+  <script type="module" crossorigin src="/assets/page-4_S8YaA7.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/page-B4QcAQw2.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="phdr">
+    <a href="/" class="phdr-logo" aria-label="Dhruva Chaitanya, home"><span class="serif">Dhruva</span><span class="grot">CHAITANYA</span></a>
+    <nav class="phdr-nav" aria-label="Site">
+      <a href="/writing/">← ALL POSTS</a>
+      <a href="/#work" class="hide-sm">WORK</a>
+      <a href="/#contact" class="hide-sm">CONTACT</a>
+      <a href="https://dhruvachaitanya.tiiny.site" class="btn-acc" target="_blank" rel="noopener">RÉSUMÉ</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <header class="post-hero topo-light">
+      <div class="wrap">
+        <p class="label">HALO · NASA data · December 2026</p>
+        <h1 class="reveal" data-reveal="dark">Forecasting radiation peaks <span class="serif">on the ISS</span></h1>
+        <p class="lede">For <a href="/halo.html" style="color:inherit;text-decoration:underline">HALO</a>, our NASA Space Apps 2026 project, the team built a 30-minute forecast of radiation peaks inside the station. It does one thing well, and we were careful to say what it doesn't do.</p>
+      </div>
+    </header>
+
+    <article class="wrap prose">
+      <h2>The question</h2>
+      <p>At the end of every five-minute bin: will the ISS dose rate go above the peak line in any of the next six bins? The data is NASA RadLab, from the DOSTEL-1 instrument in the Columbus module, 1–30 May 2024. The peak line is three times the training median dose rate (11.6 micrograys an hour). That's a statistical definition, not a NASA exposure limit.</p>
+
+      <h2>Fixed before it was tested</h2>
+      <p>The model is gradient-boosted trees (scikit-learn's <code>HistGradientBoostingClassifier</code>, depth 4, 200 rounds) on 18 inputs: the current and recent dose rate, and where the station is in its orbit. Space weather is not an input. Those settings were fixed in advance and never tuned on the test days.</p>
+      <p>It was scored two ways. In walk-forward, each day from 8 to 24 May is forecast by a model fitted only on earlier days. Then one model fitted on 1–24 May forecasts the held-out days, 25–30 May. A peak is called when the estimated chance is 0.34 or more; that cut-off was chosen on the walk-forward forecasts and applied unchanged to the held-out days.</p>
+
+      <table>
+        <thead><tr><th></th><th>Walk-forward</th><th>Held-out</th></tr></thead>
+        <tbody>
+          <tr><td>Bins</td><td>4,811</td><td>1,722</td></tr>
+          <tr><td>Precision</td><td>0.79</td><td>0.82</td></tr>
+          <tr><td>Recall</td><td>0.80</td><td>0.93</td></tr>
+          <tr><td>ROC AUC</td><td>0.92</td><td>0.99</td></tr>
+          <tr><td>Naive rule: precision / recall</td><td>0.64 / 0.22</td><td>0.65 / 0.23</td></tr>
+        </tbody>
+      </table>
+      <p>The naive rule says "a peak is coming if the current bin is already above the line". Beating it by that margin is what makes the model worth having.</p>
+
+      <h2>What it actually learned</h2>
+      <p>By far the most important input is the station's longitude. Most peaks are passes through the South Atlantic Anomaly, which repeat with the orbit, and that is what the model predicts well.</p>
+      <blockquote>A good score can hide a narrow model. Feature importance is how you find out which kind you have.</blockquote>
+
+      <h2>Where it fails</h2>
+      <p>It does not predict storm-driven radiation. On 11 May 2024, during the geomagnetic storm, a peak followed 130 bins, and the model caught 41 of them. On an ordinary day it catches most. So in HALO it's presented as a forecast of the regular, orbit-driven peaks, not as a space-weather warning.</p>
+      <p>The other limits are just as plain: one month from one instrument, never tried on another month or another detector; cabin dose rate, not anyone's personal dose; and the forecasts are a replay of history, not a live feed.</p>
+
+      <h2>What I'd take to the next project</h2>
+      <ul>
+        <li>Fix the model and the cut-off before looking at the test days, and write down how the cut-off was chosen.</li>
+        <li>Always report a naive baseline next to the model.</li>
+        <li>Find the day the model is worst at, and put it in the write-up.</li>
+      </ul>
+
+      <p class="note">The model, its 6,533 scored forecasts and its metrics are in the <a href="https://github.com/Dhruvachaitanya13/Halo" target="_blank" rel="noopener">HALO repository</a> under <code>model/</code>. HALO was built by team Helixonauts; I worked on the backend and AI.</p>
+    </article>
+  </main>
+
+  <footer class="pfoot"><div class="wrap">
+    <b>Let's build something <span class="serif">that ships.</span></b>
+    <nav aria-label="Elsewhere"><a href="mailto:dgopal1@depaul.edu">EMAIL</a><a href="https://www.linkedin.com/in/dhruva-chaitanya/" target="_blank" rel="noopener">LINKEDIN</a><a href="https://github.com/Dhruvachaitanya13" target="_blank" rel="noopener">GITHUB</a><a href="/#contact">CONTACT</a></nav>
+    <small>© 2026 Dhruva Chaitanya G · Chicago, IL</small>
+  </div></footer>
+
+</body>
+</html>
