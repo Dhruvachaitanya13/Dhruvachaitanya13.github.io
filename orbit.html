@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Every screen, in orbit · Dhruva Chaitanya G</title>
+<meta name="robots" content="noindex" />
+<style>
+html,body{margin:0;width:100%;height:100%;background:#16130f;overflow:hidden}
+.hxoa-export{width:100%;height:100dvh}
+.hxoa-export .hxoa-frame .hxoa-root{width:100%;height:100%}
+.hxoa-host{width:100%;height:100%}
+.hxoa-frame{display:grid;place-items:center;width:100%;height:100%;overflow:hidden;background:transparent;container-type:size}
+.hxoa-root{--hxoa-sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--hxoa-mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--hxoa-line:color-mix(in srgb,var(--hxoa-ink) 14%,transparent);--hxoa-glow:transparent;position:relative;box-sizing:border-box;display:grid;gap:0 clamp(16px,3cqi,48px);width:min(100%,var(--hxoa-w));height:min(100%,var(--hxoa-h));--hxoa-px:clamp(16px,3.4cqi,52px);--hxoa-pr:var(--hxoa-px);padding:clamp(16px,3cqi,40px) var(--hxoa-pr) clamp(16px,3cqi,40px) var(--hxoa-px);border-radius:var(--hxoa-radius);background:var(--hxoa-bg);color:var(--hxoa-ink);font-family:var(--hxoa-sans);overflow:hidden;isolation:isolate;-webkit-font-smoothing:antialiased}
+.hxoa-root *,.hxoa-root *::before,.hxoa-root *::after{box-sizing:border-box}
+.hxoa-root::before{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;opacity:.55;background:radial-gradient(42% 38% at 34% 52%,color-mix(in srgb,var(--hxoa-glow) 55%,transparent),transparent 70%),radial-gradient(30% 30% at 78% 40%,color-mix(in srgb,var(--hxoa-glow) 28%,transparent),transparent 70%)}
+.hxoa-head{min-width:0}
+.hxoa-kicker{display:flex;align-items:center;gap:10px;margin:0;font:500 11px/1.3 var(--hxoa-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--hxoa-ink2)}
+.hxoa-kicker i{flex:none;width:18px;height:1px;background:currentColor}
+.hxoa-title{margin:14px 0 8px;font-weight:300;font-size:clamp(24px,4cqi,52px);line-height:1.04;letter-spacing:-.02em;overflow-wrap:anywhere}
+.hxoa-lede{margin:0;max-width:40ch;font-size:clamp(13px,1.1cqi,15px);line-height:1.55;color:var(--hxoa-ink2)}
+.hxoa-count{margin:0;font:400 clamp(24px,3.4cqi,44px)/1 var(--hxoa-mono);letter-spacing:-.02em;white-space:nowrap;text-align:right}
+.hxoa-count small{margin-left:6px;font-size:.42em;letter-spacing:.1em;color:var(--hxoa-ink2)}
+.hxoa-stage{position:relative;min-width:0;min-height:0;perspective:var(--hxoa-persp,1700px);perspective-origin:50% 45%;touch-action:pan-y;cursor:grab;outline:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.hxoa-root.is-dragging .hxoa-stage{cursor:grabbing}
+.hxoa-stage:focus-visible{outline:2px solid var(--hxoa-ink);outline-offset:-6px;border-radius:20px}
+.hxoa-tilt{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hxoa-card{position:absolute;left:0;top:0;width:var(--hxoa-c,120px);height:var(--hxoa-c,120px);margin:calc(var(--hxoa-c,120px) / -2) 0 0 calc(var(--hxoa-c,120px) / -2);transform-style:preserve-3d;will-change:transform}
+.hxoa-slab,.hxoa-face{position:absolute;inset:0;border-radius:var(--hxoa-card-radius);overflow:hidden}
+.hxoa-slab{transform:translateZ(calc(var(--hxoa-c,120px) * -.035));background:linear-gradient(135deg,color-mix(in srgb,var(--hxoa-k) 70%,#000),#07080a 80%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.hxoa-face{background:#111}
+.hxoa-face img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.hxoa-face::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 2px rgba(120,255,230,var(--hxoa-rim,0));background:linear-gradient(125deg,rgba(255,255,255,.22),rgba(255,255,255,0) 32%,rgba(90,240,220,0) 60%,rgba(160,120,255,.16))}
+.hxoa-face::after{content:"";position:absolute;inset:0;z-index:1;background:#030406;opacity:var(--hxoa-shade,.5);pointer-events:none}
+.hxoa-feature{display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0;min-height:0}
+.hxoa-photo{position:relative;flex:none;aspect-ratio:3/2;border-radius:28px;overflow:hidden;background:#0c0d10;box-shadow:0 40px 90px -40px color-mix(in srgb,var(--hxoa-glow) 80%,#000),0 0 0 1px rgba(255,255,255,.08)}
+.hxoa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0c0d10;transition:opacity .55s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.hxoa-img:not([src]){visibility:hidden}
+.hxoa-img.is-out{opacity:0;transform:scale(1.04)}
+.hxoa-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline;min-width:0}
+.hxoa-no{grid-row:span 2;padding-top:6px;font:400 13px/1 var(--hxoa-mono);letter-spacing:.14em;color:var(--hxoa-ink2);white-space:nowrap}
+.hxoa-name{margin:0;font-weight:400;font-size:clamp(18px,1.8cqi,26px);line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hxoa-kind{font:500 11px/1.2 var(--hxoa-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--hxoa-ink2)}
+.hxoa-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.hxoa-btn{appearance:none;display:grid;place-items:center;flex:none;width:48px;height:48px;margin:0;padding:0;border:1px solid var(--hxoa-line);border-radius:50%;background:color-mix(in srgb,var(--hxoa-ink) 5%,transparent);color:var(--hxoa-ink);font:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.hxoa-btn:hover{background:color-mix(in srgb,var(--hxoa-ink) 12%,transparent);border-color:color-mix(in srgb,var(--hxoa-ink) 26%,transparent)}
+.hxoa-btn:focus-visible{outline:2px solid var(--hxoa-ink);outline-offset:3px}
+.hxoa-btn svg{width:18px;height:18px}
+.hxoa-play{display:flex;gap:10px;width:auto;padding:0 18px;border-radius:999px;font:500 11px/1 var(--hxoa-mono);letter-spacing:.18em;text-transform:uppercase}
+.hxoa-play svg{width:14px;height:14px}
+.hxoa-play[hidden]{display:none}
+.hxoa-play .hxoa-icon-play,.hxoa-play[data-state="paused"] .hxoa-icon-pause{display:none}
+.hxoa-play[data-state="paused"] .hxoa-icon-play{display:block}
+.hxoa-ticks{display:flex;flex:1 1 120px;align-items:flex-end;gap:3px;min-width:0;height:22px;margin-left:8px}
+.hxoa-ticks span{flex:1;height:8px;border-radius:1px;background:color-mix(in srgb,var(--hxoa-ink) 16%,transparent);transition:height .3s,background .3s}
+.hxoa-ticks span.is-near{height:13px;background:color-mix(in srgb,var(--hxoa-ink) 40%,transparent)}
+.hxoa-ticks span.is-on{height:22px;background:var(--hxoa-ink)}
+.hxoa-live{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+.hxoa-root[data-layout="split"]{grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);grid-template-rows:auto minmax(0,1fr)}
+.hxoa-root[data-layout="split"] .hxoa-head{grid-area:1/1}
+.hxoa-root[data-layout="split"] .hxoa-count{grid-area:1/2;justify-self:end}
+.hxoa-root[data-layout="split"] .hxoa-stage{grid-area:2/1}
+.hxoa-root[data-layout="split"] .hxoa-feature{grid-area:2/2;justify-self:end;width:100%;max-width:460px;container-type:size}
+.hxoa-root[data-layout="split"] .hxoa-photo{width:min(100%,calc((100cqh - 150px) * 1.5))}
+
+.hxoa-root[data-layout="stack"]{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;row-gap:12px}
+.hxoa-root[data-layout="stack"] .hxoa-head{grid-area:1/1}
+.hxoa-root[data-layout="stack"] .hxoa-count{grid-area:1/2}
+.hxoa-root[data-layout="stack"] .hxoa-stage{grid-area:2/1/3/3;margin:0 calc(var(--hxoa-pr) * -1) 0 calc(var(--hxoa-px) * -1)}
+.hxoa-root[data-layout="stack"] .hxoa-feature{grid-area:3/1/4/3;display:grid;grid-template-columns:minmax(64px,26%) minmax(0,1fr);align-items:center;gap:14px 16px}
+.hxoa-root[data-layout="stack"] .hxoa-photo{width:100%;border-radius:18px}
+.hxoa-root[data-layout="stack"] .hxoa-controls{grid-column:1/-1}
+.hxoa-root[data-layout="stack"] .hxoa-ticks{flex-basis:100%;margin:4px 0 0;gap:2px}
+.hxoa-root[data-layout="stack"] .hxoa-lede{font-size:13px}
+
+.hxoa-root[data-layout="ring"]{grid-template:minmax(0,1fr)/minmax(0,1fr);padding:0}
+.hxoa-root[data-layout="ring"] .hxoa-head,.hxoa-root[data-layout="ring"] .hxoa-count,.hxoa-root[data-layout="ring"] .hxoa-photo,.hxoa-root[data-layout="ring"] .hxoa-ticks{display:none}
+.hxoa-root[data-layout="ring"] .hxoa-stage{grid-area:1/1}
+.hxoa-root[data-layout="ring"] .hxoa-feature{grid-area:1/1;z-index:2;flex-direction:row;align-items:flex-end;justify-content:space-between;align-self:end;gap:12px;padding:40px 14px 14px;background:linear-gradient(to top,color-mix(in srgb,var(--hxoa-bg) 92%,transparent) 30%,transparent);pointer-events:none}
+.hxoa-root[data-layout="ring"] .hxoa-feature > *{pointer-events:auto}
+.hxoa-root[data-layout="ring"] .hxoa-meta{gap:2px 10px}
+.hxoa-root[data-layout="ring"] .hxoa-name{font-size:16px}
+.hxoa-root[data-layout="ring"] .hxoa-no{font-size:11px;padding-top:4px}
+.hxoa-root[data-layout="ring"] .hxoa-controls{flex-wrap:nowrap;gap:6px}
+.hxoa-root[data-layout="ring"] .hxoa-btn{width:44px;height:44px}
+.hxoa-root[data-layout="ring"] .hxoa-play{width:44px;padding:0}
+.hxoa-root[data-layout="ring"] .hxoa-play [data-hxoa="play-label"]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hxoa-root[data-hxoa-corner-control]:not([data-layout="ring"]){padding-right:max(clamp(16px,3.4cqi,52px),68px);--hxoa-pr:max(clamp(16px,3.4cqi,52px),68px)}
+.hxoa-root[data-hxoa-corner-control]{--hxoa-bar:max(96px,min(136px,calc((600px - 100cqw) * 1000)))}
+.hxoa-root[data-hxoa-corner-control]:not([data-layout="ring"]){padding-bottom:max(clamp(16px,3cqi,40px),var(--hxoa-bar))}
+.hxoa-root[data-hxoa-corner-control][data-layout="ring"] .hxoa-feature{padding-bottom:max(14px,var(--hxoa-bar))}
+.hxoa-root[data-preview] .hxoa-stage{cursor:default;pointer-events:none}
+.hxoa-root[data-preview] .hxoa-controls{display:none}
+.hxoa-root[data-preview] .hxoa-feature{padding-bottom:12px}
+
+@media (prefers-reduced-motion:reduce){.hxoa-img,.hxoa-tilt,.hxoa-ticks span{transition:none}}
+</style>
+</head>
+<body>
+<div class="hxoa-export hxoa-host"><div class="hxoa-frame" style="--hxoa-w:1280px;--hxoa-h:720px;--hxoa-radius:0px;--hxoa-bg:#16130f;--hxoa-ink:#eeede8;--hxoa-ink2:#989691;--hxoa-card-radius:22%;"><div class="hxoa-root" data-layout="split"><header class="hxoa-head"><p class="hxoa-kicker"><i></i><span>Every screen<span data-hxoa="pieces"></span></span></p><h2 class="hxoa-title">The work, in orbit.</h2><p class="hxoa-lede">Real screens from Nexora, Clinical Trials, Smart Inventory, HALO and more. Spin the ring; the one facing you opens up close.</p></header><p class="hxoa-count" aria-hidden="true"><span data-hxoa="now">01</span><small data-hxoa="total">/ 15</small></p><div class="hxoa-stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Project screen ring. Use the arrow keys to move between photos, Home and End to jump to the first and last. Click a photo to bring it forward."><div class="hxoa-tilt"></div></div><section class="hxoa-feature" aria-label="Selected screen"><div class="hxoa-photo"><img class="hxoa-img" alt="" decoding="async"><img class="hxoa-img is-out" alt="" decoding="async"></div><div class="hxoa-meta"><span class="hxoa-no" data-hxoa="no">No. 01</span><h3 class="hxoa-name" data-hxoa="name"></h3><span class="hxoa-kind" data-hxoa="kind">Screen</span></div><div class="hxoa-controls"><button type="button" class="hxoa-btn" data-hxoa="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="hxoa-btn" data-hxoa="next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" class="hxoa-btn hxoa-play" data-hxoa="play" data-state="playing" aria-label="Pause autoplay"><svg class="hxoa-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><svg class="hxoa-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span data-hxoa="play-label">Pause</span></button><div class="hxoa-ticks" data-hxoa="ticks" aria-hidden="true"></div></div></section><p class="hxoa-live" data-hxoa="live" aria-live="polite"></p></div></div></div>
+<script type="module">
+// Original HorizonX code. Default photos from the HorizonX photo bank. HorizonX Tools License.
+// Orbit Archive engine: a tilted ring of photo cards that turns on a spring.
+// The card facing the viewer steps out of the loop, grows and lights its rim,
+// and a side panel shows that photo large with its number and title.
+//
+// Original HorizonX code with no dependencies and no imports, so the exporter
+// can inline this file as it is (the `export` keywords are stripped).
+
+const MAX_PHOTOS = 24;
+
+// The ring is drawn with CSS 3D transforms: each card sits on a circle in the
+// X/Y plane of a tilted container and is stood up on its edge with
+// rotateX(-90deg), so it faces outwards like a coin on a turntable.
+
+/** Which arrangement fits a root of this size. A catalogue card is always the bare ring. */
+function layoutFor(width, height, preview = false) {
+  if (preview) return 'ring';
+  if (width >= 720 && height >= 420 && width / height >= 1.19999) return 'split';
+  if (width >= 320 && height >= 560) return 'stack';
+  return 'ring';
+}
+
+/** Signed distance of a card from the front, in cards, wrapped to [-count/2, count/2). */
+const wrapOffset = (offset, count) => (((offset % count) + count + count / 2) % count) - count / 2;
+
+/** The photo index a continuous ring position settles on. */
+const indexAt = (position, count) => ((Math.round(position) % count) + count) % count;
+
+/** Ring radius, card size and perspective for a stage of this size. */
+function ringMetrics(width, height) {
+  const side = Math.max(Math.min(width, height * 1.14999), 1);
+  return { radius: side * 0.299999, card: side * 0.2, perspective: Math.round(side * 3) };
+}
+
+/**
+ * Pose of one card `offset` cards away from the front. The front card is
+ * pushed outwards and scaled by `pop`, and a gap of `gap` degrees opens on
+ * each side of it; the cards behind are squeezed to make room. `shade` darkens
+ * cards that face away from the viewer.
+ */
+function cardPose(offset, { count, tilt, gap, pop, radius, card }) {
+  const step = 360 / count;
+  const squeeze = 1 - (2 * gap) / 360;
+  const phi = offset * step * squeeze + gap * Math.tanh(offset * 0.799999);
+  const bump = Math.exp(-offset * offset * 1.60001);
+  const facing = Math.cos((phi * Math.PI) / 180) * Math.sin((tilt * Math.PI) / 180);
+  const base = facing > 0 ? 0.620001 - 0.620001 * facing : 0.78 - 0.2 * Math.abs(facing);
+  return {
+    phi,
+    bump,
+    x: radius + card * pop * 1.19999 * bump,
+    scale: 1 + pop * bump,
+    shade: Math.max(0, base - 0.5 * bump),
+    rim: 0.55 * bump
+  };
+}
+
+/** One 60 Hz step of the ring's spring toward `target`. */
+function springStep(position, velocity, target) {
+  const v = (velocity + (target - position) * 0.0850001) * 0.740001;
+  const a = position + v;
+  if (Math.abs(target - a) < 0.000500001 && Math.abs(v) < 0.000499999) return { a: target, v: 0, settled: true };
+  return { a, v, settled: false };
+}
+
+/** Where a fling lands: the release speed, in cards per frame, carries on for about seven frames. */
+const flingTarget = (position, velocity) => Math.round(position + velocity * 7);
+
+const PAUSE_ICON = 'M6 5h4v14H6zM14 5h4v14h-4z';
+
+function buildOrbitArchive(root, initial) {
+  const doc = root.ownerDocument;
+  const win = doc.defaultView ?? globalThis;
+  const pick = (name) => root.querySelector(`[data-hxoa="${name}"]`);
+  const stage = root.querySelector('.hxoa-stage');
+  const tilt = root.querySelector('.hxoa-tilt');
+  const ticks = pick('ticks');
+  const images = [...root.querySelectorAll('.hxoa-img')];
+  const nodes = {
+    no: pick('no'), name: pick('name'), kind: pick('kind'), now: pick('now'), total: pick('total'),
+    pieces: pick('pieces'), live: pick('live'), prev: pick('prev'), next: pick('next'), play: pick('play'),
+    playLabel: pick('play-label')
+  };
+  const motion = typeof win.matchMedia === 'function' ? win.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const clock = () => (win.performance?.now ? win.performance.now() : Date.now());
+  const reduced = () => Boolean(motion?.matches);
+
+  let config = initial;
+  let cards = [];
+  let tickNodes = [];
+  let position = 0;
+  let velocity = 0;
+  let target = 0;
+  let leanX = 0;
+  let leanY = 0;
+  let shown = -1;
+  let front = images[0];
+  let back = images[1];
+  let pendingSwap = null;
+  let announce = false;
+  let drag = null;
+  let hovering = false;
+  let playing = true;
+  let timer = 0;
+  let raf = 0;
+  let lastFrame = 0;
+  let destroyed = false;
+  let metrics = ringMetrics(640, 480);
+  let wheelSum = 0;
+  let wheelAt = -Infinity;
+  const preloaded = new Set();
+  const offs = [];
+  const on = (node, type, handler, options) => {
+    if (!node) return;
+    node.addEventListener(type, handler, options);
+    offs.push(() => node.removeEventListener(type, handler, options));
+  };
+  const count = () => cards.length;
+
+  function buildCards() {
+    tilt.replaceChildren();
+    ticks?.replaceChildren();
+    cards = config.photos.map((photo, index) => {
+      const card = doc.createElement('div');
+      card.className = 'hxoa-card';
+      card.setAttribute('data-i', String(index));
+      card.style.setProperty('--hxoa-k', photo.color);
+      const slab = doc.createElement('div');
+      slab.className = 'hxoa-slab';
+      const face = doc.createElement('div');
+      face.className = 'hxoa-face';
+      const img = doc.createElement('img');
+      img.setAttribute('src', photo.src);
+      img.setAttribute('alt', '');
+      img.setAttribute('draggable', 'false');
+      img.setAttribute('decoding', 'async');
+      face.append(img);
+      card.append(slab, face);
+      tilt.append(card);
+      return card;
+    });
+    tickNodes = config.photos.map(() => {
+      const tick = doc.createElement('span');
+      ticks?.append(tick);
+      return tick;
+    });
+    if (nodes.total) nodes.total.textContent = `/ ${String(cards.length).padStart(2, '0')}`;
+  }
+
+  function render() {
+    const n = count();
+    if (!n) return;
+    const lean = config.parallax && !config.preview ? 1 : 0;
+    tilt.style.transform =
+      `rotateZ(${(config.twist + leanX * 5 * lean).toFixed(2)}deg) rotateX(${(config.tilt - leanY * 6 * lean).toFixed(2)}deg)`;
+    const shape = { count: n, tilt: config.tilt, gap: config.gap, pop: config.pop, radius: metrics.radius, card: metrics.card };
+    for (let i = 0; i < n; i++) {
+      const pose = cardPose(wrapOffset(i - position, n), shape);
+      const card = cards[i];
+      card.style.transform =
+        `rotateZ(${pose.phi.toFixed(3)}deg) translateX(${pose.x.toFixed(2)}px) rotateX(-90deg) scale(${pose.scale.toFixed(4)})`;
+      card.style.setProperty('--hxoa-shade', pose.shade.toFixed(3));
+      card.style.setProperty('--hxoa-rim', pose.rim.toFixed(3));
+    }
+  }
+
+  function relayout() {
+    const width = root.clientWidth || config.width;
+    const height = root.clientHeight || config.height;
+    const layout = layoutFor(width, height, config.preview);
+    if (root.getAttribute('data-layout') !== layout) root.setAttribute('data-layout', layout);
+    metrics = ringMetrics(stage.clientWidth || width, stage.clientHeight || height);
+    stage.style.setProperty('--hxoa-c', `${metrics.card.toFixed(1)}px`);
+    stage.style.setProperty('--hxoa-persp', `${metrics.perspective}px`);
+    render();
+  }
+
+  function preload(index) {
+    const src = config.photos[index]?.src;
+    if (!src || preloaded.has(src) || typeof win.Image !== 'function') return;
+    preloaded.add(src);
+    const img = new win.Image();
+    img.decoding = 'async';
+    img.src = src;
+  }
+
+  function cancelSwap() {
+    if (!pendingSwap) return;
+    pendingSwap.el.removeEventListener('load', pendingSwap.done);
+    pendingSwap.el.removeEventListener('error', pendingSwap.done);
+    pendingSwap = null;
+  }
+
+  // Cross-fades the large photo. Only the newest request may swap: an older
+  // load that lands late would otherwise put the wrong picture under the
+  // caption, so its listener is removed before the next request.
+  function swapTo(src, alt) {
+    cancelSwap();
+    if (!front.getAttribute('src')) {
+      front.setAttribute('src', src);
+      front.setAttribute('alt', alt);
+      front.classList.remove('is-out');
+      return;
+    }
+    if (front.getAttribute('src') === src) {
+      front.setAttribute('alt', alt);
+      return;
+    }
+    const el = back;
+    el.setAttribute('src', src);
+    el.setAttribute('alt', alt);
+    const done = () => {
+      if (pendingSwap && pendingSwap.el !== el) return;
+      cancelSwap();
+      el.classList.remove('is-out');
+      front.classList.add('is-out');
+      front.setAttribute('alt', '');
+      back = front;
+      front = el;
+    };
+    if (el.complete && el.naturalWidth) {
+      done();
+      return;
+    }
+    pendingSwap = { el, done };
+    el.addEventListener('load', done);
+    el.addEventListener('error', done);
+  }
+
+  function show(index, force = false) {
+    const n = count();
+    if (!n || (index === shown && !force)) return;
+    shown = index;
+    const photo = config.photos[index];
+    const number = String(index + 1).padStart(2, '0');
+    swapTo(photo.src, `${photo.title}, ${index + 1} of ${n}`);
+    if (nodes.no) nodes.no.textContent = `No. ${number}`;
+    if (nodes.name) nodes.name.textContent = photo.title;
+    if (nodes.kind) nodes.kind.textContent = config.kind;
+    if (nodes.now) nodes.now.textContent = number;
+    root.style.setProperty('--hxoa-glow', config.glow ? photo.color : 'transparent');
+    tickNodes.forEach((tick, k) => {
+      const distance = Math.abs(wrapOffset(k - index, n));
+      tick.className = distance === 0 ? 'is-on' : distance === 1 ? 'is-near' : '';
+    });
+    if (announce && nodes.live) nodes.live.textContent = `${photo.title}. ${index + 1} of ${n}.`;
+    preload(indexAt(index + 1, n));
+    preload(indexAt(index - 1, n));
+    preload(indexAt(index + 2, n));
+  }
+
+  function kick() {
+    if (raf || destroyed) return;
+    lastFrame = 0;
+    raf = win.requestAnimationFrame(frame);
+  }
+
+  function frame(time) {
+    raf = 0;
+    if (destroyed) return;
+    let moving = false;
+    if (!drag) {
+      if (reduced()) {
+        position = target;
+        velocity = 0;
+      } else {
+        // The spring is tuned per 60 Hz frame; faster screens take one step per
+        // 16.7 ms that passed so the ring turns at the same speed everywhere.
+        const steps = lastFrame ? Math.min(4, Math.max(1, Math.round((time - lastFrame) / 16.6699))) : 1;
+        for (let k = 0; k < steps; k++) {
+          const next = springStep(position, velocity, target);
+          position = next.a;
+          velocity = next.v;
+          if (next.settled) break;
+        }
+        moving = position !== target || velocity !== 0;
+      }
+    } else {
+      show(indexAt(position, count()));
+    }
+    lastFrame = time;
+    render();
+    if (moving || drag) raf = win.requestAnimationFrame(frame);
+  }
+
+  function goTo(next, fromUser) {
+    target = next;
+    announce = Boolean(fromUser);
+    if (reduced()) {
+      position = target;
+      velocity = 0;
+    }
+    show(indexAt(target, count()));
+    kick();
+  }
+  const step = (delta, fromUser) => goTo(Math.round(target) + delta, fromUser);
+  const nearest = (index) => Math.round(position) + Math.round(wrapOffset(index - position, count()));
+
+  // Autoplay advances one photo per interval. It holds while the pointer or
+  // focus is inside, waits six seconds after the visitor moves the ring, stops
+  // for good when the visitor pauses it and never runs under reduced motion.
+  const autoplaying = () => config.autoplay && playing && !reduced();
+  function schedule(delay) {
+    win.clearTimeout(timer);
+    timer = autoplaying() ? win.setTimeout(tick, delay) : 0;
+  }
+  function tick() {
+    timer = 0;
+    if (autoplaying() && !hovering && !drag && doc.visibilityState !== 'hidden') step(1, false);
+    schedule(config.interval);
+  }
+  const nudge = () => schedule(Math.max(config.interval, 6000));
+
+  function syncPlay() {
+    const { play, playLabel } = nodes;
+    if (!play) return;
+    play.toggleAttribute('hidden', !config.autoplay || reduced() || Boolean(config.preview));
+    play.setAttribute('data-state', playing ? 'playing' : 'paused');
+    if (playLabel) playLabel.textContent = playing ? 'Pause' : 'Play';
+    play.setAttribute('aria-label', playing ? 'Pause autoplay' : 'Start autoplay');
+  }
+
+  function onPointerDown(event) {
+    if (config.preview || (event.button !== undefined && event.button !== 0)) return;
+    const x = event.clientX;
+    const y = event.clientY;
+    drag = {
+      id: event.pointerId,
+      x,
+      y,
+      from: position,
+      moved: 0,
+      touch: event.pointerType === 'touch' || event.pointerType === 'pen',
+      history: [[x, y, clock()]],
+      card: event.target?.closest?.('.hxoa-card') ?? null
+    };
+    stage.setPointerCapture?.(event.pointerId);
+    root.classList.add('is-dragging');
+    nudge();
+    kick();
+  }
+
+  function onPointerMove(event) {
+    if (config.parallax && !config.preview && event.pointerType === 'mouse' && !drag) {
+      const box = stage.getBoundingClientRect();
+      if (box.width && box.height) {
+        leanX = (event.clientX - box.left) / box.width - 0.5;
+        leanY = (event.clientY - box.top) / box.height - 0.500001;
+        kick();
+      }
+    }
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    drag.moved = Math.max(drag.moved, Math.hypot(dx, dy));
+    // Touch turns the ring only sideways so a vertical swipe still scrolls the page.
+    const delta = drag.touch || Math.abs(dx) >= Math.abs(dy) ? dx : dy;
+    position = drag.from - delta / (metrics.card * 0.550001);
+    target = position;
+    velocity = 0;
+    drag.history.push([event.clientX, event.clientY, clock()]);
+    if (drag.history.length > 6) drag.history.shift();
+    kick();
+  }
+
+  function onPointerUp(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const ended = drag;
+    drag = null;
+    root.classList.remove('is-dragging');
+    if (ended.moved < 6) {
+      if (event.type === 'pointerup' && ended.card) goTo(nearest(Number(ended.card.getAttribute('data-i'))), true);
+      else goTo(Math.round(position), false);
+      return;
+    }
+    const first = ended.history[0];
+    const last = ended.history[ended.history.length - 1];
+    const span = Math.max(16, last[2] - first[2]);
+    const travel = ended.touch || Math.abs(last[0] - first[0]) >= Math.abs(last[1] - first[1]) ? last[0] - first[0] : last[1] - first[1];
+    const speed = clock() - last[2] > 90 ? 0 : (-(travel / span) * 16) / (metrics.card * 0.550001);
+    goTo(flingTarget(position, speed), true);
+  }
+
+  function onPointerLeave() {
+    if (drag) return;
+    leanX = 0;
+    leanY = 0;
+    kick();
+  }
+
+  function onWheel(event) {
+    if (!config.wheel || config.preview) return;
+    event.preventDefault();
+    nudge();
+    wheelSum += Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+    const now = clock();
+    if (Math.abs(wheelSum) > 40 && now - wheelAt > 140) {
+      step(Math.sign(wheelSum), true);
+      wheelSum = 0;
+      wheelAt = now;
+    }
+  }
+
+  function onKey(event) {
+    if (config.preview) return;
+    const move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+    let next = null;
+    if (move) next = Math.round(target) + move;
+    else if (event.key === 'Home') next = nearest(0);
+    else if (event.key === 'End') next = nearest(count() - 1);
+    if (next === null) return;
+    event.preventDefault();
+    nudge();
+    goTo(next, true);
+  }
+
+  const onPrev = () => { nudge(); step(-1, true); };
+  const onNext = () => { nudge(); step(1, true); };
+  const onPlay = () => {
+    playing = !playing;
+    syncPlay();
+    if (playing) nudge();
+    else schedule(0);
+  };
+  const onEnter = (event) => { if (event.pointerType === 'mouse') hovering = true; };
+  const onLeave = () => { hovering = false; };
+  const onFocusIn = () => { hovering = true; };
+  const onFocusOut = (event) => { if (!root.contains(event.relatedTarget)) hovering = false; };
+  const onMotion = () => {
+    if (reduced()) {
+      position = target;
+      velocity = 0;
+      render();
+    }
+    syncPlay();
+    schedule(config.interval);
+  };
+  const onResize = () => relayout();
+
+  on(stage, 'pointerdown', onPointerDown);
+  on(stage, 'pointermove', onPointerMove);
+  on(stage, 'pointerup', onPointerUp);
+  on(stage, 'pointercancel', onPointerUp);
+  on(stage, 'pointerleave', onPointerLeave);
+  on(stage, 'wheel', onWheel, { passive: false });
+  on(stage, 'keydown', onKey);
+  on(nodes.prev, 'click', onPrev);
+  on(nodes.next, 'click', onNext);
+  on(nodes.play, 'click', onPlay);
+  on(root, 'pointerenter', onEnter);
+  on(root, 'pointerleave', onLeave);
+  on(root, 'focusin', onFocusIn);
+  on(root, 'focusout', onFocusOut);
+  if (motion?.addEventListener) on(motion, 'change', onMotion);
+  let observer = null;
+  if (typeof win.ResizeObserver === 'function') {
+    observer = new win.ResizeObserver(onResize);
+    observer.observe(root);
+  } else {
+    on(win, 'resize', onResize);
+  }
+
+  function apply(next, rebuild) {
+    config = next;
+    root.toggleAttribute('data-preview', Boolean(config.preview));
+    if (nodes.pieces) nodes.pieces.textContent = ` · ${config.photos.length} ${config.photos.length === 1 ? 'screen' : 'screens'}`;
+    if (rebuild) buildCards();
+    relayout();
+    syncPlay();
+    show(indexAt(target, count()), true);
+    schedule(config.interval);
+  }
+
+  apply(config, true);
+
+  return {
+    setConfig(next) {
+      const before = config.photos.map((photo) => photo.src).join('\n');
+      const rebuild = next.photos.map((photo) => photo.src).join('\n') !== before;
+      if (rebuild) {
+        const index = Math.min(indexAt(target, count()), next.photos.length - 1);
+        position = target = index;
+        velocity = 0;
+        shown = -1;
+      }
+      apply(next, rebuild);
+    },
+    next: onNext,
+    prev: onPrev,
+    get index() {
+      return indexAt(target, count());
+    },
+    debug: {
+      get position() { return position; },
+      get target() { return target; },
+      get playing() { return playing; },
+      get scheduled() { return Boolean(timer); },
+      get metrics() { return metrics; },
+      tick,
+      frame
+    },
+    destroy() {
+      destroyed = true;
+      cancelSwap();
+      if (raf) win.cancelAnimationFrame(raf);
+      raf = 0;
+      win.clearTimeout(timer);
+      timer = 0;
+      observer?.disconnect();
+      for (const off of offs.splice(0)) off();
+      tilt.replaceChildren();
+      ticks?.replaceChildren();
+    }
+  };
+}
+
+const ICONS = {
+  prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  pause: `<svg class="hxoa-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${PAUSE_ICON}"/></svg>`,
+  play: '<svg class="hxoa-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>'
+};
+
+const archive = buildOrbitArchive(document.querySelector('.hxoa-root'), {
+  "photos": [
+    {
+      "src": "/img/nexora-dashboard.jpg",
+      "title": "Nexora \u00b7 Dashboard",
+      "color": "#7c5cff"
+    },
+    {
+      "src": "/img/trials-results.jpg",
+      "title": "Clinical Trials \u00b7 Test ROC-AUC by model",
+      "color": "#ff4b2b"
+    },
+    {
+      "src": "/img/inventory-dashboard.jpg",
+      "title": "Smart Inventory \u00b7 Dashboard",
+      "color": "#6366f1"
+    },
+    {
+      "src": "/img/halo-home.jpg",
+      "title": "HALO \u00b7 Landing page",
+      "color": "#7c5cff"
+    },
+    {
+      "src": "/img/nexora-forecast.jpg",
+      "title": "Nexora \u00b7 Backtested forecast",
+      "color": "#10b981"
+    },
+    {
+      "src": "/img/trials-shap.jpg",
+      "title": "Clinical Trials \u00b7 Live /analyze",
+      "color": "#ff4b2b"
+    },
+    {
+      "src": "/img/inventory-forecast.jpg",
+      "title": "Smart Inventory \u00b7 Model diagnostics",
+      "color": "#6366f1"
+    },
+    {
+      "src": "/img/halo-scan.jpg",
+      "title": "HALO \u00b7 Docking reaction test",
+      "color": "#38bdf8"
+    },
+    {
+      "src": "/img/more/vision-training.jpg",
+      "title": "Manufacturing Vision \u00b7 YOLOv8 training",
+      "color": "#f59e0b"
+    },
+    {
+      "src": "/img/nexora-tax.jpg",
+      "title": "Nexora \u00b7 Tax summary",
+      "color": "#f59e0b"
+    },
+    {
+      "src": "/img/trials-app.jpg",
+      "title": "Clinical Trials \u00b7 Landscape dashboard",
+      "color": "#0f766e"
+    },
+    {
+      "src": "/img/inventory-risk.jpg",
+      "title": "Smart Inventory \u00b7 Category drill-down",
+      "color": "#6366f1"
+    },
+    {
+      "src": "/img/halo-assistant.jpg",
+      "title": "HALO \u00b7 Crew assistant",
+      "color": "#7c5cff"
+    },
+    {
+      "src": "/img/more/molecule-mind.jpg",
+      "title": "Molecule-Mind \u00b7 Workbench",
+      "color": "#22c55e"
+    },
+    {
+      "src": "/img/more/foot-posture.jpg",
+      "title": "Foot Posture Index \u00b7 Result",
+      "color": "#ff4b2b"
+    }
+  ],
+  "kind": "Screen",
+  "tilt": 58,
+  "twist": -32,
+  "gap": 24,
+  "pop": 0.320001,
+  "autoplay": true,
+  "interval": 4000,
+  "wheel": false,
+  "parallax": true,
+  "glow": true,
+  "width": 1280,
+  "height": 720,
+  "preview": false
+});
+const dispose = () => { archive.destroy(); window.removeEventListener('pagehide', dispose); };
+window.addEventListener('pagehide', dispose, { once: true });
+</script>
+</body>
+</html>
