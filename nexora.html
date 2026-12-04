@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexora — Case study · Dhruva Chaitanya G</title>
-  <meta name="description" content="Nexora: financial intelligence for Chicago's independent workforce. Plaid bank sync, ML cash-flow forecasting, tax automation and a multi-agent GPT-4o advisor." />
+  <meta name="description" content="Nexora: cash-flow and tax planning for Illinois freelancers. IRS-table tax engine, backtested cash-flow forecast, FastAPI + PostgreSQL + React." />
   <meta name="theme-color" content="#16130f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,200..400&display=swap" rel="stylesheet" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script type="module" crossorigin src="/assets/reveal-8Dl1JNn-.js"></script>
-  <script type="module" crossorigin src="/assets/page-4_S8YaA7.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/page-B4QcAQw2.css">
+  <script type="module" crossorigin src="/assets/page-0gv73s--.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/page-D8sZJC2v.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -31,8 +31,8 @@
       <div class="wrap">
         <p class="label">Case study · 01 · AI financial platform</p>
         <h1 class="cs-title reveal"><span class="grot">NEXORA</span><span class="serif">Financial intelligence for Chicago's independent workforce</span></h1>
-        <p class="cs-lede">Modern financial infrastructure for freelancers and small businesses: connecting real bank accounts, automating taxes, forecasting cash flow with ML, and delivering advice through a multi-agent AI system.</p>
-        <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Plaid</span><span>React 19</span><span>GPT-4o</span><span>Docker</span></div>
+        <p class="cs-lede">Cash-flow and tax planning for Illinois freelancers. It estimates federal, Illinois and self-employment tax from the published 2024–2026 IRS tables, forecasts the coming months from the user's own history with a backtested model, and shows both on one dashboard.</p>
+        <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>Plaid</span><span>React 19</span><span>GPT-4o</span><span>Docker</span><span>GitHub Actions</span></div>
         <div class="cs-actions">
           <a class="btn-acc" href="https://github.com/Dhruvachaitanya13/Nexora" target="_blank" rel="noopener">VIEW ON GITHUB <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
           <a class="btn-acc btn-line" href="https://dhruvachaitanya.tiiny.site" target="_blank" rel="noopener">RÉSUMÉ <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
@@ -43,15 +43,15 @@
     <div class="wrap">
       <dl class="cs-facts">
         <div><dt class="label">Role</dt><dd>Full-stack + data/ML</dd></div>
-        <div><dt class="label">Backend</dt><dd>FastAPI · PostgreSQL · Redis · Celery</dd></div>
+        <div><dt class="label">Backend</dt><dd>FastAPI · SQLAlchemy 2 · PostgreSQL 16</dd></div>
         <div><dt class="label">Frontend</dt><dd>React 19 · TypeScript · Vite</dd></div>
-        <div><dt class="label">AI / Banking</dt><dd>GPT-4o multi-agent · Plaid</dd></div>
+        <div><dt class="label">AI / Banking</dt><dd>IRS tables · backtested forecast · Plaid · GPT-4o</dd></div>
       </dl>
 
       <div class="cs-gallery" data-rise>
-        <figure><img src="/img/nexora-dashboard.jpg" alt="Nexora dashboard" /><figcaption>Dashboard</figcaption></figure>
-        <figure><img src="/img/nexora-advisor.jpg" alt="Nexora multi-agent advisor" /><figcaption>Multi-agent advisor</figcaption></figure>
-        <figure><img src="/img/nexora-forecast.jpg" alt="Nexora cash-flow forecast" /><figcaption>Cash-flow forecast</figcaption></figure>
+        <figure><img src="/img/nexora-dashboard.jpg" alt="Nexora dashboard for the seeded demo freelancer" /><figcaption>Dashboard (live API data)</figcaption></figure>
+        <figure><img src="/img/nexora-tax.jpg" alt="Nexora tax summary with the quarterly estimate" /><figcaption>Tax summary</figcaption></figure>
+        <figure><img src="/img/nexora-forecast.jpg" alt="Nexora income chart, backtested forecast and health score" /><figcaption>Forecast with backtest bands</figcaption></figure>
       </div>
 
       <section class="cs-sec">
@@ -67,20 +67,21 @@
         <span class="cs-num">02</span>
         <div>
           <h2 class="reveal" data-reveal="dark">Bank integration &amp; smart categorization</h2>
-          <p>Connects real bank accounts via Plaid to sync live transactions, then an ML categorizer classifies raw descriptions and maps them to IRS Schedule C deduction lines using merchant patterns, amounts and temporal features.</p>
-          <div class="chips"><span>Plaid link + token exchange</span><span>Live transaction sync</span><span>Schedule C mapping</span><span>Deduction tracking</span></div>
+          <p>Transactions arrive through Plaid (sandbox) or the seeded demo account. Business expenses map to IRS Schedule C lines, and the dashboard's year-to-date deductible total and categorization score come from those mappings. Estimated-tax payments are recognised and kept out of the spending history, so they aren't counted twice.</p>
+          <div class="chips"><span>Plaid sandbox sync</span><span>Schedule C mapping</span><span>Tax payments separated</span><span>Per-user data isolation</span></div>
         </div>
       </section>
 
       <section class="cs-sec">
         <span class="cs-num">03</span>
         <div>
-          <h2 class="reveal" data-reveal="dark">ML forecasting &amp; tax automation</h2>
-          <p>A time-series forecaster predicts future cash flow with confidence intervals, built to handle the irregular income patterns typical of freelance work. Quarterly estimated taxes are calculated automatically in real time, and an anomaly detector flags outliers in amount, frequency or merchant category.</p>
+          <h2 class="reveal" data-reveal="dark">A real tax engine &amp; a backtested forecast</h2>
+          <p>One tax calculator backs every endpoint and the dashboard. It uses federal brackets and standard deductions for each year from the Revenue Procedures, self-employment tax with the Social Security wage base and the 0.9% additional Medicare tax, the QBI deduction, and Illinois at 4.95% after its exemption. Quarterly due dates move past weekends and federal holidays. Other states are reported as "not calculated" rather than guessed.</p>
+          <p>The forecast doesn't assume a model. For income and spending separately, five simple methods (last month, 3- and 6-month mean, 6-month median, and the same month last year) compete in a rolling-origin backtest, and the winner's own errors set the 80% bands. With under four complete months of history, the API returns 422 instead of inventing a baseline.</p>
           <ul class="minis" data-rise>
-            <li><b>Cash-flow forecaster</b><span>Scenario analysis with confidence intervals for lumpy freelance income.</span></li>
-            <li><b>Tax engine</b><span>Real-time quarterly estimates and deduction tracking.</span></li>
-            <li><b>Anomaly detector</b><span>Statistical flags for unusual spend and possible fraud.</span></li>
+            <li><b>Tax engine</b><span>2024–2026 IRS tables, SE tax, QBI and Illinois, checked by hand in unit tests.</span></li>
+            <li><b>Cash-flow forecaster</b><span>Method chosen by backtest; bands from its real error, widened with √horizon.</span></li>
+            <li><b>Health score</b><span>Five transparent rules (runway, savings, tax reserve, stability, categorization), each scored against its maximum.</span></li>
           </ul>
         </div>
       </section>
@@ -89,8 +90,8 @@
         <span class="cs-num">04</span>
         <div>
           <h2 class="reveal" data-reveal="dark">Multi-agent AI advisor</h2>
-          <p>A GPT-4o multi-agent system routes each query to a specialist. A coordinator delegates to CFO, Tax Advisor, Cash Flow, Expense Categorizer, Invoice, Anomaly and Compliance agents, so advice is grounded in the right domain instead of one generic prompt.</p>
-          <div class="chips"><span>Coordinator routing</span><span>CFO agent</span><span>Tax advisor</span><span>Cash-flow manager</span><span>Compliance checks</span></div>
+          <p>A coordinator routes each question to a specialist agent (CFO, Tax Advisor, Cash Flow, Categorization, Invoice, Expense or Forecasting), each grounded in the user's real financial context, including the tax engine's figures. The OpenAI key lives on the server only. Without one, the advisor returns 503 and the rest of the app keeps working.</p>
+          <div class="chips"><span>Coordinator routing</span><span>Server-side key only</span><span>Grounded in real figures</span><span>Graceful 503</span></div>
           <p style="margin-top:18px">I wrote more about this design in <a href="/writing/specialist-agents.html" style="color:var(--acc-deep);text-decoration:underline">One coordinator, seven specialists</a>.</p>
         </div>
       </section>
@@ -99,7 +100,7 @@
         <span class="cs-num">05</span>
         <div>
           <h2 class="reveal" data-reveal="dark">Architecture</h2>
-          <p>A decoupled React 19 + TypeScript front end talks to a FastAPI backend split into Auth (JWT + TOTP 2FA), Financial (Plaid sync) and AI/ML layers, backed by PostgreSQL and Redis. Training pipelines are tracked with MLflow; the whole stack runs on Docker with Kubernetes + Terraform infrastructure.</p>
+          <p>A React 19 + TypeScript front end talks to a FastAPI backend (140 endpoints, JWT with argon2 and TOTP 2FA, subscription-tier gating) on PostgreSQL 16. <code>docker compose up</code> starts Postgres and the API, seeded with a demo freelancer who has 24 months of transactions. CI runs ruff, 41 unit and PostgreSQL integration tests, the frontend build, and a Docker boot that logs in.</p>
         </div>
       </section>
     </div>
@@ -108,15 +109,15 @@
       <div class="wrap">
         <h2 class="reveal"><span class="grot">A FEW THINGS</span> <span class="serif">I'm proud of</span></h2>
         <ul class="proud" data-rise>
-          <li><b>Eight specialist agents</b><span>A coordinator routes each question to the right domain expert instead of one do-everything prompt.</span></li>
-          <li><b>Built for Chicago</b><span>Local tax incentives and city-specific insights baked into the advice layer.</span></li>
-          <li><b>2FA from day one</b><span>JWT + TOTP two-factor auth, because it's people's bank data.</span></li>
-          <li><b>One command up</b><span><code>make up</code> spins up the whole stack: Postgres, Redis, API and MLflow.</span></li>
+          <li><b>Replaced the mocks</b><span>The dashboard used to show hard-coded numbers. Every figure on it now comes from the API.</span></li>
+          <li><b>Tax law as data</b><span>Per-year tables from the IRS Revenue Procedures, with holiday-aware due dates.</span></li>
+          <li><b>A forecast that admits doubt</b><span>Bands come from the chosen method's own backtest errors, and short histories get a 422.</span></li>
+          <li><b>One command up</b><span><code>docker compose up</code> brings up a seeded, working stack for anyone who clones it.</span></li>
         </ul>
         <ul class="stats" data-rise>
-          <li><b>8 agents</b><span>Coordinated AI advisory system</span></li>
-          <li><b>Schedule C</b><span>Auto-mapped tax deductions</span></li>
-          <li><b>Real-time</b><span>Plaid bank synchronization</span></li>
+          <li><b>41 tests</b><span>Unit + PostgreSQL integration, in CI</span></li>
+          <li><b>2024–2026</b><span>IRS tables, SE tax, QBI and Illinois</span></li>
+          <li><b>5 methods</b><span>Compete in a rolling backtest per series</span></li>
         </ul>
       </div>
     </section>

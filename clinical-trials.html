@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Clinical Trial Predictor — Case study · Dhruva Chaitanya G</title>
-  <meta name="description" content="Predicting whether an interventional clinical trial will complete or terminate, and retrieving similar historical trials by meaning. XGBoost, FAISS and FastAPI on the AACT registry." />
+  <meta name="description" content="Predicting whether an interventional clinical trial will complete or terminate, and retrieving similar historical trials by meaning. XGBoost, FAISS and FastAPI on 159,100 ClinicalTrials.gov trials." />
   <meta name="theme-color" content="#16130f" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,200..400&display=swap" rel="stylesheet" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script type="module" crossorigin src="/assets/reveal-8Dl1JNn-.js"></script>
-  <script type="module" crossorigin src="/assets/page-4_S8YaA7.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/page-B4QcAQw2.css">
+  <script type="module" crossorigin src="/assets/page-0gv73s--.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/page-D8sZJC2v.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -31,8 +31,8 @@
       <div class="wrap">
         <p class="label">Case study · 02 · Large-scale ETL &amp; ML</p>
         <h1 class="cs-title reveal"><span class="grot">CLINICAL TRIALS</span><span class="serif">Completion odds and similar trials</span></h1>
-        <p class="cs-lede">Predicts whether an interventional clinical trial will complete or be terminated, and retrieves the most similar historical trials by meaning. Built on the AACT mirror of ClinicalTrials.gov.</p>
-        <div class="tags"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>FAISS</span><span>FastAPI</span><span>Streamlit</span></div>
+        <p class="cs-lede">Estimates, at registration time, whether an interventional clinical trial will complete or be terminated, withdrawn or suspended. It explains each estimate and retrieves the most similar past trials with their real outcomes. Built on 159,100 trials from the public ClinicalTrials.gov API.</p>
+        <div class="tags"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>SHAP</span><span>FAISS</span><span>FastAPI</span><span>Streamlit</span></div>
         <div class="cs-actions">
           <a class="btn-acc" href="https://github.com/Dhruvachaitanya13/clinical-trials-predictor" target="_blank" rel="noopener">VIEW ON GITHUB <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
           <a class="btn-acc btn-line" href="https://dhruvachaitanya.tiiny.site" target="_blank" rel="noopener">RÉSUMÉ <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
@@ -43,22 +43,22 @@
     <div class="wrap">
       <dl class="cs-facts">
         <div><dt class="label">Role</dt><dd>Data engineering &amp; ML</dd></div>
-        <div><dt class="label">Model</dt><dd>XGBoost vs. logistic baseline</dd></div>
+        <div><dt class="label">Model</dt><dd>XGBoost + TF-IDF blend, isotonic-calibrated</dd></div>
         <div><dt class="label">Retrieval</dt><dd>Sentence-transformers + FAISS</dd></div>
         <div><dt class="label">Serving</dt><dd>FastAPI + Streamlit</dd></div>
       </dl>
 
       <div class="cs-gallery" data-rise>
-        <figure><img src="/img/trials-results.jpg" alt="Clinical trial model results" /><figcaption>Model results</figcaption></figure>
-        <figure><img src="/img/trials-shap.jpg" alt="SHAP feature importance" /><figcaption>SHAP attribution</figcaption></figure>
-        <figure><img src="/img/trials-app.jpg" alt="Streamlit app" /><figcaption>Streamlit app</figcaption></figure>
+        <figure><img src="/img/trials-results.jpg" alt="Clinical trial model results" /><figcaption>Model results (time-based test split)</figcaption></figure>
+        <figure><img src="/img/trials-shap.jpg" alt="Live /analyze response: probability, SHAP factors and similar trials" /><figcaption>/analyze: SHAP factors &amp; similar trials</figcaption></figure>
+        <figure><img src="/img/trials-app.jpg" alt="Streamlit landscape dashboard" /><figcaption>Streamlit landscape dashboard</figcaption></figure>
       </div>
 
       <section class="cs-sec">
         <span class="cs-num">01</span>
         <div>
           <h2 class="reveal" data-reveal="dark">The problem</h2>
-          <p>Clinical trials fail for reasons that are partly visible in the registry before they start: sponsor, phase, enrollment, design. The goal is to predict completion versus termination, withdrawal or suspension, and to surface similar past trials so a researcher can learn from precedent.</p>
+          <p>Clinical trials fail for reasons that are partly visible in the registry before they start: sponsor, phase, design, what is being tested. The goal is to predict completion versus termination, withdrawal or suspension, and to surface similar past trials so a researcher can learn from precedent.</p>
         </div>
       </section>
 
@@ -66,8 +66,8 @@
         <span class="cs-num">02</span>
         <div>
           <h2 class="reveal" data-reveal="dark">The data</h2>
-          <p>The source is the AACT database, a cleaned relational mirror of ClinicalTrials.gov refreshed daily. Scope is interventional trials with a defined phase and a resolved status. Labels are binary (completed versus terminated, withdrawn or suspended), with in-progress trials excluded so the model can't leak the future.</p>
-          <div class="chips"><span>AACT / ClinicalTrials.gov</span><span>Interventional, resolved-status</span><span>Leak-safe labeling</span></div>
+          <p>The source is the public ClinicalTrials.gov API v2, so the pipeline needs no account. Scope is 159,100 interventional trials with a defined phase and a resolved status. The label is binary: completed, versus terminated, withdrawn or suspended (22.5% of trials). The split is by <em>start year</em>: train on 2000–2014, calibrate on 2015–16, test on 2017–19.</p>
+          <div class="chips"><span>ClinicalTrials.gov API v2</span><span>159,100 trials</span><span>Time-based split</span><span>Registration-time features only</span></div>
           <p style="margin-top:18px">More on that choice in <a href="/writing/leak-safe-labels.html" style="color:var(--acc-deep);text-decoration:underline">Leak-safe labels</a>.</p>
         </div>
       </section>
@@ -76,11 +76,11 @@
         <span class="cs-num">03</span>
         <div>
           <h2 class="reveal" data-reveal="dark">Modeling</h2>
-          <p>A logistic-regression baseline sets the floor; the main model is XGBoost on engineered features: phase, enrollment, number of arms, sponsor class, allocation, masking, primary purpose, condition and intervention counts, start year and duration. It's validated on a stratified split, with SHAP for feature attribution.</p>
+          <p>XGBoost on structured registration fields (phase, sponsor class, allocation, masking, arms, intervention types, DMC, FDA-regulated and so on) is blended with a TF-IDF logistic model on condition names and the brief summary. The blend weight and an isotonic calibration are chosen on 2015–16 and reported once on 2017–19.</p>
           <ul class="minis" data-rise>
-            <li><b>Baseline</b><span>Logistic regression for a comparable floor.</span></li>
-            <li><b>Main model</b><span>XGBoost with SHAP-based feature attribution.</span></li>
-            <li><b>Care with leakage</b><span>Borderline-leaky duration treated deliberately.</span></li>
+            <li><b>ROC-AUC 0.675</b><span>Test set, against 0.630 for logistic regression and 0.635 for XGBoost alone.</span></li>
+            <li><b>Brier 0.165</b><span>Calibrated probabilities, not just a ranking.</span></li>
+            <li><b>1.7× lift</b><span>37.9% of the riskiest 10% failed to complete, against a 22.5% base rate.</span></li>
           </ul>
         </div>
       </section>
@@ -89,7 +89,7 @@
         <span class="cs-num">04</span>
         <div>
           <h2 class="reveal" data-reveal="dark">Semantic retrieval</h2>
-          <p>Sentence-transformer embeddings indexed with FAISS find the historical trials most similar to a free-text description, by meaning rather than keyword match. One FastAPI endpoint returns a predicted completion probability and the closest past trials with their real outcomes, with a Streamlit dashboard on top.</p>
+          <p>MiniLM sentence embeddings of every trial summary are indexed with FAISS, so a free-text description finds the most similar past trials by meaning rather than keywords. One FastAPI call returns the calibrated probability, the top factors (exact XGBoost SHAP contributions summed back to each input field), the words that moved the text model most, and the nearest trials with their outcome, reason for stopping and a ClinicalTrials.gov link.</p>
         </div>
       </section>
 
@@ -97,7 +97,8 @@
         <span class="cs-num">05</span>
         <div>
           <h2 class="reveal" data-reveal="dark">Honest limitations</h2>
-          <p>Completion isn't clinical success, so the label is coarse. Registry data is self-reported and inconsistent, and an AUC in the 0.7x range reflects a genuinely hard problem. Next steps: temporal validation, per-therapeutic-area models, and using outcome-measure text.</p>
+          <p>The first version reported an AUC of 0.855. It used actual enrollment and trial duration, which are only known after a trial ends: withdrawn trials report 0 enrollment. Adding enrollment back on the same split gives 0.853, which reproduces the old number, so it was a leak, not skill. A random split also flatters the model (0.690 vs 0.635). Both ablations are recorded on every training run.</p>
+          <p>Completion isn't clinical success, so the label is coarse, and registry data is self-reported. 0.675 is the honest number for this problem.</p>
         </div>
       </section>
     </div>
@@ -106,15 +107,15 @@
       <div class="wrap">
         <h2 class="reveal"><span class="grot">A FEW THINGS</span> <span class="serif">I'm proud of</span></h2>
         <ul class="proud" data-rise>
-          <li><b>Leak-safe by design</b><span>In-progress trials excluded so the model can't peek at the future it's meant to predict.</span></li>
-          <li><b>Search by meaning</b><span>FAISS + embeddings surface similar trials even when they share no keywords.</span></li>
-          <li><b>SHAP-explained</b><span>Every prediction comes with the features that drove it.</span></li>
-          <li><b>One endpoint</b><span>Probability + nearest historical trials returned from a single FastAPI call.</span></li>
+          <li><b>Found my own leak</b><span>Traced the old 0.855 AUC to post-outcome features and proved it with an ablation.</span></li>
+          <li><b>Time-based evaluation</b><span>Trained on the past, tested on later trials, as it would be used.</span></li>
+          <li><b>Explained</b><span>Every prediction comes with exact SHAP factors and the words that moved it.</span></li>
+          <li><b>Search by meaning</b><span>FAISS + MiniLM surface similar trials with their real outcomes.</span></li>
         </ul>
         <ul class="stats" data-rise>
-          <li><b>Daily</b><span>AACT registry refresh</span></li>
-          <li><b>XGBoost</b><span>Main model vs. logistic baseline</span></li>
-          <li><b>0.7x AUC</b><span>Honest score on a genuinely hard problem</span></li>
+          <li><b>159,100</b><span>Trials from ClinicalTrials.gov</span></li>
+          <li><b>0.675 AUC</b><span>Leakage-free, time-based test set</span></li>
+          <li><b>1.7× lift</b><span>Failure rate in the top-10% risk band</span></li>
         </ul>
       </div>
     </section>

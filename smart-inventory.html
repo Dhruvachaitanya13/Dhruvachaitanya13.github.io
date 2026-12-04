@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,200..400&display=swap" rel="stylesheet" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script type="module" crossorigin src="/assets/reveal-8Dl1JNn-.js"></script>
-  <script type="module" crossorigin src="/assets/page-4_S8YaA7.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/page-B4QcAQw2.css">
+  <script type="module" crossorigin src="/assets/page-0gv73s--.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/page-D8sZJC2v.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -31,8 +31,8 @@
       <div class="wrap">
         <p class="label">Case study · 03 · Enterprise ERP · MERN</p>
         <h1 class="cs-title reveal"><span class="grot">SMART INVENTORY AI</span><span class="serif">Stockout versus overstock, as a forecasting problem</span></h1>
-        <p class="cs-lede">An enterprise-grade asset intelligence platform that tackles the stockout-versus-overstock problem with predictive models, real-time telemetry and automated risk analysis, built on a clustered, secure MERN stack.</p>
-        <div class="tags"><span>React 18</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Recharts</span><span>JWT</span></div>
+        <p class="cs-lede">A MERN inventory platform that forecasts each SKU's demand from its own sales history, checks every forecast against a naive baseline, and turns it into reorder points, days of cover and projected stock-out dates.</p>
+        <div class="tags"><span>React 19</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Recharts</span><span>JWT</span></div>
         <div class="cs-actions">
           <a class="btn-acc" href="https://github.com/Dhruvachaitanya13/smart-inventory-ai" target="_blank" rel="noopener">VIEW ON GITHUB <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
           <a class="btn-acc btn-line" href="https://dhruvachaitanya.tiiny.site" target="_blank" rel="noopener">RÉSUMÉ <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
@@ -43,34 +43,35 @@
     <div class="wrap">
       <dl class="cs-facts">
         <div><dt class="label">Role</dt><dd>Full-stack engineering</dd></div>
-        <div><dt class="label">Frontend</dt><dd>React 18 · Tailwind · Framer Motion</dd></div>
+        <div><dt class="label">Frontend</dt><dd>React 19 · Tailwind · Framer Motion</dd></div>
         <div><dt class="label">Backend</dt><dd>Node.js · Express · MongoDB</dd></div>
-        <div><dt class="label">Focus</dt><dd>Forecasting &amp; operational security</dd></div>
+        <div><dt class="label">Focus</dt><dd>Backtested forecasting &amp; reorder policy</dd></div>
       </dl>
 
       <div class="cs-gallery" data-rise>
-        <figure><img src="/img/inventory-dashboard.jpg" alt="Smart Inventory analytics dashboard" /><figcaption>Analytics dashboard</figcaption></figure>
-        <figure><img src="/img/inventory-forecast.jpg" alt="Smart Inventory demand forecast" /><figcaption>Demand forecast</figcaption></figure>
-        <figure><img src="/img/inventory-risk.jpg" alt="Smart Inventory risk segmentation" /><figcaption>Risk segments</figcaption></figure>
+        <figure><img src="/img/inventory-dashboard.jpg" alt="Smart Inventory dashboard with live KPIs" /><figcaption>Dashboard (live API data)</figcaption></figure>
+        <figure><img src="/img/inventory-forecast.jpg" alt="Smart Inventory analytics: backtested demand forecast and model diagnostics" /><figcaption>Backtested forecast &amp; diagnostics</figcaption></figure>
+        <figure><img src="/img/inventory-risk.jpg" alt="Category drill-down listing real SKUs by stock level" /><figcaption>Category drill-down</figcaption></figure>
       </div>
 
       <section class="cs-sec">
         <span class="cs-num">01</span>
         <div>
           <h2 class="reveal" data-reveal="dark">The problem</h2>
-          <p>Inventory teams live between two failures: stock out and lose sales, or overstock and tie up capital. Smart Inventory AI is a high-load ERP simulation that turns that trade-off into a forecasting-and-risk problem, on a decoupled architecture built for high availability.</p>
+          <p>Inventory teams live between two failures: stock out and lose sales, or overstock and tie up capital. Smart Inventory AI treats that trade-off as a forecasting problem: how much will each SKU sell before the next delivery arrives, and how sure are we?</p>
         </div>
       </section>
 
       <section class="cs-sec">
         <span class="cs-num">02</span>
         <div>
-          <h2 class="reveal" data-reveal="dark">AI &amp; analytics</h2>
-          <p>Users switch between Linear Regression, ARIMA and Random Forest simulations to project future demand. A live feed surfaces statistical irregularities in stock levels, radar and bar charts compare internal velocity against industry benchmarks, and assets are sorted into Critical, High-Risk and Stable segments.</p>
+          <h2 class="reveal" data-reveal="dark">Forecasting, honestly measured</h2>
+          <p>For every SKU, daily outbound units over the last 120 days are fitted with additive Holt-Winters (level, trend and day-of-week seasonality, parameters by grid search) and a seasonal-naive baseline: "same weekday last week". Each SKU keeps whichever model had the lower error on a 14-day holdout, and accuracy is reported as MASE and 1&nbsp;−&nbsp;WAPE rather than a made-up confidence score.</p>
+          <p>The first version let users toggle between "Linear Regression, ARIMA and Random Forest", but the numbers were simulated. I replaced them with models that are actually fitted and scored, and removed every random number from the UI.</p>
           <ul class="minis" data-rise>
-            <li><b>Multi-model forecasting</b><span>Linear Regression · ARIMA · Random Forest, switchable.</span></li>
-            <li><b>Anomaly detection</b><span>Real-time feed of statistical stock irregularities.</span></li>
-            <li><b>Risk analysis</b><span>Critical / High-Risk / Stable asset segmentation.</span></li>
+            <li><b>Per-SKU model choice</b><span>Holt-Winters vs. seasonal naive, chosen by a 14-day backtest.</span></li>
+            <li><b>Reorder policy</b><span>Safety stock = z·σ·√lead time; reorder point, days of cover, stock-out date and order quantity per SKU.</span></li>
+            <li><b>Anomaly detection</b><span>Days whose forecast residual is more than 3.5 robust (MAD) standard deviations from normal.</span></li>
           </ul>
         </div>
       </section>
@@ -79,16 +80,16 @@
         <span class="cs-num">03</span>
         <div>
           <h2 class="reveal" data-reveal="dark">Enterprise security</h2>
-          <p>JWT-based stateless auth with HttpOnly cookies, brute-force protection with account lockout after five failed attempts, auto-logout on idle and concurrent-session handling, plus Helmet.js headers, XSS protection and NoSQL-injection prevention.</p>
-          <div class="chips"><span>JWT + HttpOnly</span><span>Account lockout</span><span>Idle auto-logout</span><span>Input sanitization</span><span>Rate limiting</span></div>
+          <p>JWT auth as a bearer token or HttpOnly cookie, bcrypt passwords, account lockout after repeated failures and auto-logout on idle, plus Helmet headers and per-IP rate limiting. Every inventory and analytics route requires login, and products are scoped to their owner.</p>
+          <div class="chips"><span>JWT + HttpOnly</span><span>Account lockout</span><span>Idle auto-logout</span><span>Per-user data scoping</span><span>Rate limiting</span></div>
         </div>
       </section>
 
       <section class="cs-sec">
         <span class="cs-num">04</span>
         <div>
-          <h2 class="reveal" data-reveal="dark">Operational efficiency</h2>
-          <p>Live telemetry tracks real-time stock updates and uptime; CSV import and export streams handle large datasets without memory leaks; an optimistic UI gives instant feedback before server confirmation; and server-side pagination, faceted search and date-range filtering keep large catalogs fast.</p>
+          <h2 class="reveal" data-reveal="dark">Production setup</h2>
+          <p>Jest tests cover the forecaster and the API (against an in-memory MongoDB), and CI runs both suites, builds the frontend, then boots the full Docker Compose stack and smoke-tests it. <code>npm run demo</code> starts a seeded API with no database install. Server-side pagination, search and CSV import/export keep large catalogs usable.</p>
         </div>
       </section>
 
@@ -96,7 +97,7 @@
         <span class="cs-num">05</span>
         <div>
           <h2 class="reveal" data-reveal="dark">Architecture &amp; performance</h2>
-          <p>A service-oriented backend layers request handling (rate limiting, CORS, compression), routing, controllers and Mongoose models. The native Node.js cluster module forks a worker per CPU core and respawns on failure for zero downtime, with Winston and Morgan structured logging throughout.</p>
+          <p>A service-oriented backend layers request handling (rate limiting, CORS, compression), routing, controllers and Mongoose models. The native Node.js cluster module forks a worker per CPU core and respawns on failure for zero downtime, with Morgan request logging.</p>
         </div>
       </section>
     </div>
@@ -105,15 +106,15 @@
       <div class="wrap">
         <h2 class="reveal"><span class="grot">A FEW THINGS</span> <span class="serif">I'm proud of</span></h2>
         <ul class="proud" data-rise>
-          <li><b>Optimistic UI</b><span>Deletes and updates feel instant: the UI leads, the server confirms.</span></li>
-          <li><b>Three models, one toggle</b><span>Flip between Linear Regression, ARIMA and Random Forest live.</span></li>
-          <li><b>Zero-downtime</b><span>Node.js cluster forks a worker per core and respawns on failure.</span></li>
-          <li><b>Theme-aware</b><span>System dark/light mode with persistence and smooth Framer Motion transitions.</span></li>
+          <li><b>Beats the baseline</b><span>On the demo data, 35 of 40 SKUs forecast better than "same day last week", with a median MASE of 0.71.</span></li>
+          <li><b>No fake numbers</b><span>Random trend badges, simulated models and a jittering "live" stock feed were all removed.</span></li>
+          <li><b>Actionable output</b><span>Each SKU gets a reorder point, days of cover and a projected stock-out date.</span></li>
+          <li><b>CI end to end</b><span>Unit tests, API tests, frontend build and a Docker Compose smoke test on every push.</span></li>
         </ul>
         <ul class="stats" data-rise>
-          <li><b>Per-core</b><span>Node.js cluster workers</span></li>
-          <li><b>100 / 15 min</b><span>Per-IP rate limit</span></li>
-          <li><b>CSV streaming</b><span>Bulk import without memory leaks</span></li>
+          <li><b>0.71</b><span>Median MASE across 40 SKUs (lower is better)</span></li>
+          <li><b>35 / 40</b><span>SKUs beating the naive baseline</span></li>
+          <li><b>14-day</b><span>Holdout backtest per SKU</span></li>
         </ul>
       </div>
     </section>

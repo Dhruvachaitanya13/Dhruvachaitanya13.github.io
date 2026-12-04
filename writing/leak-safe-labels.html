@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:opsz,wght@9..144,200..400&display=swap" rel="stylesheet" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script type="module" crossorigin src="/assets/reveal-8Dl1JNn-.js"></script>
-  <script type="module" crossorigin src="/assets/page-4_S8YaA7.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/page-B4QcAQw2.css">
+  <script type="module" crossorigin src="/assets/page-0gv73s--.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/page-D8sZJC2v.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to content</a>
@@ -36,10 +36,10 @@
     </header>
 
     <article class="wrap prose">
-      <p>The <a href="/clinical-trials.html">Clinical Trial Predictor</a> answers one question: given what's in the registry before a trial starts (sponsor, phase, enrollment, design), will it complete, or will it be terminated, withdrawn or suspended? The data comes from AACT, a cleaned relational mirror of ClinicalTrials.gov that's refreshed daily.</p>
+      <p>The <a href="/clinical-trials.html">Clinical Trial Predictor</a> answers one question: given what's in the registry before a trial starts (sponsor, phase, design, what is being tested), will it complete, or will it be terminated, withdrawn or suspended? The data is 159,100 trials from the public ClinicalTrials.gov API.</p>
 
       <h2>The tempting dataset</h2>
-      <p>AACT has a status for every trial, and it's tempting to take all of them. But a large share of the registry is still in progress. If those trials go into training, they need a label, and any label you give them is a guess about the future: they haven't completed and they haven't been terminated.</p>
+      <p>The registry has a status for every trial, and it's tempting to take all of them. But a large share of the registry is still in progress. If those trials go into training, they need a label, and any label you give them is a guess about the future: they haven't completed and they haven't been terminated.</p>
       <p>Worse, an in-progress trial can look different from a finished one in ways that have nothing to do with its fate; its duration, for one, is still growing. A model can learn "this looks unfinished" and score well on a random split without learning anything about why trials fail.</p>
 
       <blockquote>The label should only exist for trials whose outcome is already known.</blockquote>
@@ -51,19 +51,20 @@
         <li><b>In-progress trials excluded</b> from training and evaluation, so the model can't peek at the future it's meant to predict.</li>
       </ul>
 
-      <h2>The borderline feature</h2>
-      <p>Duration is useful and dangerous at the same time. A trial that was stopped early is, almost by definition, shorter than planned. Used carelessly, duration becomes a proxy for the label. I kept it in the feature set but treated it deliberately rather than letting it quietly carry the model, and used SHAP to check which features were actually driving each prediction.</p>
+      <h2>The leak I missed anyway</h2>
+      <p>Excluding unfinished trials wasn't enough. The first version scored an AUC of 0.855, and two of its features were the problem: <b>enrollment</b> and <b>duration</b>. In the registry, enrollment is the <em>actual</em> count once a trial ends. Withdrawn trials report 0, and terminated trials have a median of 16.5 against 60 for completed ones. Duration comes from the completion or termination date. Both are written down after the outcome is known.</p>
+      <p>The check was an ablation: on the same split, adding actual enrollment back moves the AUC from 0.635 to 0.853, which reproduces the old number almost exactly. That was the leak, not skill. A random split flattered the model too (0.690 against 0.635 for a split by start year).</p>
+
+      <blockquote>A feature is only fair if it exists on the day you would make the prediction.</blockquote>
 
       <h2>What the honest number looks like</h2>
-      <p>A logistic-regression baseline sets the floor, and the main model is XGBoost on engineered features: phase, enrollment, number of arms, sponsor class, allocation, masking, primary purpose, condition and intervention counts, start year and duration. The AUC lands in the 0.7x range.</p>
-      <p>That's not a headline number, and I think it's the right one. Registry data is self-reported and inconsistent, and "completed" isn't the same as clinical success. A much higher score on this problem would make me look for a leak before celebrating.</p>
-
-      <h2>What's next</h2>
+      <p>The rebuilt model uses only registration-time fields. It trains on trials that started in 2000–2014, calibrates on 2015–16 and tests once on 2017–19. XGBoost on the structured fields is blended with a TF-IDF model on condition names and the summary text, then isotonic-calibrated.</p>
       <ul>
-        <li><b>Temporal validation</b>: train on older trials, test on newer ones, instead of a random stratified split.</li>
-        <li><b>Per-therapeutic-area models</b>, since one model across every area may blur reasons that differ between them.</li>
-        <li><b>Outcome-measure text</b>, which the semantic search already embeds but the classifier doesn't use yet.</li>
+        <li><b>ROC-AUC 0.675</b>, against 0.630 for logistic regression.</li>
+        <li><b>Brier score 0.165</b>, so the probabilities mean what they say.</li>
+        <li><b>1.7× lift</b>: 37.9% of the riskiest 10% failed to complete, against a 22.5% base rate.</li>
       </ul>
+      <p>That's not a headline number, and I think it's the right one. Registry data is self-reported, and "completed" isn't the same as clinical success. Both ablations now run on every training run, so the leak can't quietly come back.</p>
 
       <p class="note">Code: <a href="https://github.com/Dhruvachaitanya13/clinical-trials-predictor" target="_blank" rel="noopener">clinical-trials-predictor on GitHub</a>. Case study: <a href="/clinical-trials.html">Clinical Trial Predictor</a>.</p>
     </article>
